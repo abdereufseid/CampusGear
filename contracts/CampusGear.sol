@@ -1,42 +1,71 @@
+
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
 contract CampusGear {
 
     // =========================================
-    // REGISTERED WALLET ADDRESSES
+    // ADMINISTRATOR
     // =========================================
 
-    // Import Account 1 - Administrator
     address public constant ADMIN_ACCOUNT =
         0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266;
 
-    // Import Account 2 - Student
-    address public constant STUDENT_ACCOUNT =
-        0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC;
+    address public owner;
 
+    modifier onlyOwner() {
+        require(
+            msg.sender == owner,
+            "Only admin can perform this action"
+        );
+        _;
+    }
 
-    // Equipment information
+    // =========================================
+    // EQUIPMENT
+    // =========================================
+
     struct Equipment {
         uint256 id;
         string name;
         bool isAvailable;
     }
 
-    // Stores all registered equipment
     mapping(uint256 => Equipment) public equipment;
 
-    // Stores the wallet address of the student who borrowed each item
     mapping(uint256 => address) public borrowedBy;
 
-    // Generates the next equipment ID
     uint256 public nextEquipmentId = 1;
 
-    // Administrator's wallet address
-    address public owner;
+    // =========================================
+    // BORROWING REQUESTS
+    // =========================================
 
+    enum RequestStatus {
+        Pending,
+        Approved,
+        Rejected,
+        Returned
+    }
 
-    // Events
+    struct BorrowRequest {
+        uint256 id;
+        uint256 equipmentId;
+        address student;
+        RequestStatus status;
+    }
+
+    mapping(uint256 => BorrowRequest) public borrowRequests;
+
+    // One active request or borrowing per student
+    mapping(address => uint256) public activeRequestOf;
+
+    uint256 public nextRequestId = 1;
+
+    // =========================================
+    // EVENTS
+    // =========================================
+
     event EquipmentBorrowed(
         uint256 equipmentId,
         address student
@@ -47,13 +76,33 @@ contract CampusGear {
         address student
     );
 
+    event BorrowRequestSubmitted(
+        uint256 requestId,
+        uint256 equipmentId,
+        address student
+    );
+
+    event BorrowRequestApproved(
+        uint256 requestId,
+        uint256 equipmentId,
+        address student
+    );
+
+    event BorrowRequestRejected(
+        uint256 requestId,
+        uint256 equipmentId,
+        address student
+    );
+
     event OwnershipTransferred(
         address previousOwner,
         address newOwner
     );
 
+    // =========================================
+    // CONSTRUCTOR
+    // =========================================
 
-    // Set Import Account 1 as administrator
     constructor() {
         require(
             msg.sender == ADMIN_ACCOUNT,
@@ -63,19 +112,13 @@ contract CampusGear {
         owner = ADMIN_ACCOUNT;
     }
 
+    // =========================================
+    // ADMINISTRATOR MANAGEMENT
+    // =========================================
 
-    // Restricts functions to the administrator
-    modifier onlyOwner() {
-        require(
-            msg.sender == owner,
-            "Only admin can perform this action"
-        );
-        _;
-    }
-
-
-    // Allows administrator to transfer ownership
-    function transferOwnership(address _newOwner) public onlyOwner {
+    function transferOwnership(
+        address _newOwner
+    ) public onlyOwner {
 
         require(
             _newOwner != address(0),
@@ -86,12 +129,24 @@ contract CampusGear {
 
         owner = _newOwner;
 
-        emit OwnershipTransferred(previousOwner, _newOwner);
+        emit OwnershipTransferred(
+            previousOwner,
+            _newOwner
+        );
     }
 
+    // =========================================
+    // ADD EQUIPMENT
+    // =========================================
 
-    // Allows administrator to add equipment
-    function addEquipment(string memory _name) public onlyOwner {
+    function addEquipment(
+        string memory _name
+    ) public onlyOwner {
+
+        require(
+            bytes(_name).length > 0,
+            "Equipment name is required"
+        );
 
         equipment[nextEquipmentId] = Equipment({
             id: nextEquipmentId,
@@ -102,17 +157,22 @@ contract CampusGear {
         nextEquipmentId++;
     }
 
+    // =========================================
+    // STUDENT SUBMITS BORROWING REQUEST
+    // =========================================
 
-    // Allows only the registered student to borrow equipment
-    function borrowEquipment(uint256 _equipmentId) public {
+    function requestBorrow(
+        uint256 _equipmentId
+    ) public returns (uint256) {
 
         require(
-            msg.sender == STUDENT_ACCOUNT,
-            "Not registered as student"
+            msg.sender != owner,
+            "Admin cannot request equipment"
         );
 
         require(
-            _equipmentId > 0 && _equipmentId < nextEquipmentId,
+            _equipmentId > 0 &&
+            _equipmentId < nextEquipmentId,
             "Equipment does not exist"
         );
 
@@ -121,19 +181,132 @@ contract CampusGear {
             "Equipment is not available"
         );
 
-        borrowedBy[_equipmentId] = msg.sender;
+        require(
+            activeRequestOf[msg.sender] == 0,
+            "You already have an active request or borrowing"
+        );
 
-        equipment[_equipmentId].isAvailable = false;
+        uint256 requestId = nextRequestId;
 
-        emit EquipmentBorrowed(_equipmentId, msg.sender);
+        borrowRequests[requestId] = BorrowRequest({
+            id: requestId,
+            equipmentId: _equipmentId,
+            student: msg.sender,
+            status: RequestStatus.Pending
+        });
+
+        activeRequestOf[msg.sender] = requestId;
+
+        nextRequestId++;
+
+        emit BorrowRequestSubmitted(
+            requestId,
+            _equipmentId,
+            msg.sender
+        );
+
+        return requestId;
     }
 
+    // =========================================
+    // ADMIN APPROVES REQUEST
+    // =========================================
 
-    // Allows the student who borrowed equipment or administrator to return it
-    function returnEquipment(uint256 _equipmentId) public {
+    function approveRequest(
+        uint256 _requestId
+    ) public onlyOwner {
 
         require(
-            _equipmentId > 0 && _equipmentId < nextEquipmentId,
+            _requestId > 0 &&
+            _requestId < nextRequestId,
+            "Request does not exist"
+        );
+
+        BorrowRequest storage request =
+            borrowRequests[_requestId];
+
+        require(
+            request.status == RequestStatus.Pending,
+            "Request is not pending"
+        );
+
+        require(
+            activeRequestOf[request.student] == _requestId,
+            "Student request is not active"
+        );
+
+        require(
+            equipment[request.equipmentId].isAvailable,
+            "Equipment is not available"
+        );
+
+        request.status = RequestStatus.Approved;
+
+        borrowedBy[request.equipmentId] = request.student;
+
+        equipment[request.equipmentId].isAvailable = false;
+
+        emit BorrowRequestApproved(
+            _requestId,
+            request.equipmentId,
+            request.student
+        );
+
+        emit EquipmentBorrowed(
+            request.equipmentId,
+            request.student
+        );
+    }
+
+    // =========================================
+    // ADMIN REJECTS REQUEST
+    // =========================================
+
+    function rejectRequest(
+        uint256 _requestId
+    ) public onlyOwner {
+
+        require(
+            _requestId > 0 &&
+            _requestId < nextRequestId,
+            "Request does not exist"
+        );
+
+        BorrowRequest storage request =
+            borrowRequests[_requestId];
+
+        require(
+            request.status == RequestStatus.Pending,
+            "Request is not pending"
+        );
+
+        require(
+            activeRequestOf[request.student] == _requestId,
+            "Student request is not active"
+        );
+
+        request.status = RequestStatus.Rejected;
+
+        activeRequestOf[request.student] = 0;
+
+        emit BorrowRequestRejected(
+            _requestId,
+            request.equipmentId,
+            request.student
+        );
+    }
+
+    // =========================================
+    // ADMIN OR STUDENT RETURNS EQUIPMENT
+    // =========================================
+
+    function returnEquipment(
+        uint256 _equipmentId
+    ) public {
+
+        require(
+            _equipmentId > 0 &&
+            _equipmentId < nextEquipmentId,
             "Equipment does not exist"
         );
 
@@ -145,17 +318,44 @@ contract CampusGear {
         address borrower = borrowedBy[_equipmentId];
 
         require(
-            msg.sender == owner || msg.sender == borrower,
-            "Only borrower or admin can return equipment"
+            borrower != address(0),
+            "Borrower does not exist"
         );
+
+        // Only the administrator or actual borrower can return it.
+        require(
+            msg.sender == owner || msg.sender == borrower,
+            "Not authorized to return this equipment"
+        );
+
+        uint256 requestId = activeRequestOf[borrower];
+
+        require(
+            requestId > 0 &&
+            borrowRequests[requestId].status ==
+                RequestStatus.Approved,
+            "Active borrowing record not found"
+        );
+
+        require(
+            borrowRequests[requestId].equipmentId ==
+                _equipmentId,
+            "Borrowing record mismatch"
+        );
+
+        borrowRequests[requestId].status =
+            RequestStatus.Returned;
+
+        activeRequestOf[borrower] = 0;
+
+        borrowedBy[_equipmentId] = address(0);
+
+        equipment[_equipmentId].isAvailable = true;
 
         emit EquipmentReturned(
             _equipmentId,
             borrower
         );
-
-        borrowedBy[_equipmentId] = address(0);
-
-        equipment[_equipmentId].isAvailable = true;
     }
+
 }

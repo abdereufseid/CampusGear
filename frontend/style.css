@@ -462,3 +462,355 @@ button:disabled {
         padding: 25px;
     }
 }
+/* =========================================
+   STUDENT REQUEST FORM
+========================================= */
+
+.request-panel,
+.request-status-section,
+.admin-requests-section {
+    background: white;
+    padding: 30px;
+    margin: 35px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.request-panel h2,
+.request-status-section h2 {
+    color: #101d36;
+    margin-bottom: 10px;
+}
+
+.request-panel > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #334155;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    border-color: #0284c7;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#submitRequestButton,
+#cancelRequestButton {
+    padding: 12px 20px;
+}
+
+#submitRequestButton {
+    background: #0284c7;
+    color: white;
+}
+
+#cancelRequestButton {
+    background: #e2e8f0;
+    color: #172033;
+}
+
+
+/* =========================================
+   REQUEST STATUS
+========================================= */
+
+.request-status-card {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+.request-status-card p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.request-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.returned {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+
+/* =========================================
+   ADMIN REQUEST CARDS
+========================================= */
+
+.admin-request-card {
+    background: #f8fafc;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border-left: 4px solid #0284c7;
+}
+
+.admin-request-card h3 {
+    color: #101d36;
+    margin-bottom: 12px;
+}
+
+.admin-request-card p {
+    color: #475569;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.approve-btn,
+.reject-btn,
+.confirm-return-btn {
+    padding: 11px 18px;
+    color: white;
+}
+
+.approve-btn {
+    background: #16a34a;
+}
+
+.reject-btn {
+    background: #dc2626;
+}
+
+.confirm-return-btn {
+    background: #0284c7;
+}
+
+
+/* =========================================
+   HIDDEN ELEMENTS
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   RESPONSIVE REQUEST SECTIONS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .request-panel,
+    .request-status-section,
+    .admin-requests-section {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .admin-request-actions button {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   ADMIN BORROWING REQUEST CARDS
+========================================= */
+
+.request-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.request-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.request-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.request-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.request-card-header h3 {
+    color: #172554;
+    font-size: 21px;
+    margin: 5px 0 0;
+}
+
+.request-status {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.request-equipment {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.request-equipment span,
+.student-detail span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.request-equipment strong {
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.request-student {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 18px;
+}
+
+.request-student h4 {
+    color: #172554;
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+.student-detail {
+    margin-bottom: 14px;
+}
+
+.student-detail strong {
+    display: block;
+    color: #1e293b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.wallet-address {
+    font-family: monospace;
+    font-size: 12px !important;
+}
+
+.request-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.request-actions button {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.approve-button {
+    background: #15803d;
+    color: #ffffff;
+}
+
+.approve-button:hover {
+    background: #166534;
+}
+
+.reject-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.reject-button:hover {
+    background: #fecaca;
+}
+
+.request-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.empty-message {
+    text-align: center;
+    color: #64748b;
+    padding: 30px 15px;
+}
+
+@media (max-width: 600px) {
+
+    .request-card {
+        padding: 17px;
+    }
+
+    .request-actions {
+        flex-direction: column;
+    }
+
+}

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,22 +7,19 @@
 
     <meta
         name="description"
-        content="CampusGear is a blockchain-powered university equipment management system for borrowing and returning university resources."
+        content="CampusGear is a blockchain-powered university equipment management system."
     >
 
     <title>CampusGear | Equipment Management</title>
 
-    <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Ethers.js Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.5/ethers.umd.min.js"></script>
-
 </head>
 
 <body>
 
-    <!-- ================= NAVIGATION ================= -->
+    <!-- NAVIGATION -->
 
     <header class="header">
 
@@ -32,32 +28,21 @@
         </div>
 
         <nav class="navbar" aria-label="Main navigation">
-
             <a href="#dashboard">Dashboard</a>
-
             <a href="#equipment">Equipment</a>
-
             <a href="#about">About</a>
-
         </nav>
 
-        <button
-            id="connectWallet"
-            class="connect-btn"
-            type="button"
-        >
+        <button id="connectWallet" class="connect-btn" type="button">
             Connect Wallet
         </button>
 
     </header>
 
 
-    <!-- ================= MAIN CONTENT ================= -->
-
     <main class="container">
 
-
-        <!-- ================= DASHBOARD ================= -->
+        <!-- DASHBOARD -->
 
         <section id="dashboard" class="hero">
 
@@ -72,8 +57,8 @@
                 </h1>
 
                 <p>
-                    Manage, borrow and return university equipment
-                    using blockchain technology.
+                    Request, manage and return university equipment
+                    through a transparent blockchain-based system.
                 </p>
 
                 <a href="#equipment" class="primary-link">
@@ -85,45 +70,31 @@
         </section>
 
 
-        <!-- ================= STATISTICS ================= -->
+        <!-- EQUIPMENT STATISTICS -->
 
         <section class="stats-section" aria-label="Equipment statistics">
 
             <div class="stat-card">
-
                 <h3>Total Equipment</h3>
-
                 <p id="totalEquipment">0</p>
-
             </div>
 
-
             <div class="stat-card">
-
                 <h3>Available</h3>
-
                 <p id="availableEquipment">0</p>
-
             </div>
 
-
             <div class="stat-card">
-
                 <h3>Borrowed</h3>
-
                 <p id="borrowedEquipment">0</p>
-
             </div>
 
         </section>
 
 
-        <!-- ================= EQUIPMENT SECTION ================= -->
+        <!-- EQUIPMENT SECTION -->
 
-        <section
-            id="equipment"
-            class="equipment-section"
-        >
+        <section id="equipment" class="equipment-section">
 
             <div class="section-heading">
 
@@ -131,7 +102,7 @@
                     UNIVERSITY RESOURCES
                 </p>
 
-                <h2>Available Equipment</h2>
+                <h2>University Equipment</h2>
 
                 <p>
                     Browse equipment and check its availability.
@@ -139,14 +110,9 @@
 
             </div>
 
+            <!-- ADMIN PANEL WILL BE CREATED BY JAVASCRIPT -->
 
-            <!-- Equipment Cards Will Be Added by app.js -->
-
-            <div
-                id="equipmentList"
-                class="equipment-grid"
-                aria-live="polite"
-            >
+            <div id="equipmentList" class="equipment-grid" aria-live="polite">
 
                 <p class="empty-message">
                     Connect your wallet to view equipment.
@@ -157,31 +123,155 @@
         </section>
 
 
-        <!-- ================= ABOUT SECTION ================= -->
+        <!-- STUDENT REQUEST FORM -->
+
+        <section id="studentRequestPanel" class="request-panel" hidden>
+
+            <h2>Equipment Borrowing Request</h2>
+
+            <p>
+                Enter your university information to submit your request.
+                The administrator will review it.
+            </p>
+
+            <form id="studentRequestForm">
+
+                <input
+                    type="hidden"
+                    id="selectedEquipmentId"
+                >
+
+                <div class="form-group">
+
+                    <label for="studentFullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentFullName"
+                        maxlength="100"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="studentId">
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        maxlength="50"
+                        placeholder="Enter your student ID"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="studentDepartment">
+                        Department
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentDepartment"
+                        maxlength="100"
+                        placeholder="Enter your department"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="submitRequestButton">
+                        Submit Request
+                    </button>
+
+                    <button type="button" id="cancelRequestButton">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- STUDENT REQUEST STATUS -->
+
+        <section id="studentRequestStatus" class="request-status-section" hidden>
+
+            <h2>My Borrowing Request</h2>
+
+            <div id="studentRequestStatusContent"></div>
+
+        </section>
+
+
+        <!-- ADMIN REQUEST MANAGEMENT -->
+
+        <section id="adminRequestsSection" class="admin-requests-section" hidden>
+
+            <div class="section-heading">
+
+                <p class="tagline">
+                    REQUEST MANAGEMENT
+                </p>
+
+                <h2>Student Borrowing Requests</h2>
+
+                <p>
+                    Review student information and manage pending requests.
+                </p>
+
+            </div>
+
+            <div id="adminRequestsList" aria-live="polite">
+
+                <p class="empty-message">
+                    No requests to display.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
 
         <section id="about" class="about-section">
 
             <h2>About CampusGear</h2>
 
             <p>
-                CampusGear is a blockchain-based university
-                equipment management system designed to make
-                borrowing and returning university resources
-                more transparent and reliable.
+                CampusGear is a blockchain-based university equipment
+                management system designed to make borrowing and returning
+                university resources more transparent and reliable.
+                Borrowing requests and approvals are recorded through
+                smart contracts, while private student information is
+                handled separately.
             </p>
 
         </section>
 
-
     </main>
 
 
-    <!-- ================= FOOTER ================= -->
+    <!-- FOOTER -->
 
     <footer class="footer">
 
         <p>
-            © 2026 CampusGear.
+            &copy; 2026 CampusGear.
             University Equipment Management System.
         </p>
 
@@ -192,9 +282,7 @@
     </footer>
 
 
-    <!-- ================= JAVASCRIPT ================= -->
-
-    <!-- Load app.js after the HTML elements and Ethers.js -->
+    <!-- JAVASCRIPT -->
 
     <script src="app.js"></script>
 

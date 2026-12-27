@@ -1,0 +1,464 @@
+
+/* =========================================
+   CAMPUSGEAR - MAIN STYLESHEET
+========================================= */
+
+/* General Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #101d36;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h2 {
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #38bdf8;
+}
+
+
+/* Buttons */
+
+button,
+.primary-link {
+    border: none;
+    cursor: pointer;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.connect-btn {
+    background: #38bdf8;
+    color: #101d36;
+    padding: 12px 20px;
+}
+
+.connect-btn:hover {
+    background: #0ea5e9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Main Container */
+
+.container {
+    width: 86%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+
+/* Hero Section */
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    margin-top: 35px;
+    border-radius: 15px;
+    color: white;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(16, 29, 54, 0.98),
+            rgba(16, 80, 130, 0.85)
+        );
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: #0284c7;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.hero .tagline {
+    color: #7dd3fc;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #dbeafe;
+    margin-bottom: 25px;
+}
+
+.primary-link {
+    display: inline-block;
+    text-decoration: none;
+    background: #38bdf8;
+    color: #101d36;
+    padding: 13px 22px;
+}
+
+
+/* Statistics */
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 45px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-bottom: 4px solid #38bdf8;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.stat-card p {
+    font-size: 35px;
+    font-weight: bold;
+    color: #101d36;
+    margin-top: 10px;
+}
+
+
+/* Equipment Section */
+
+.equipment-section {
+    padding: 35px 0;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.section-heading > p:last-child {
+    color: #64748b;
+}
+
+
+/* Equipment Grid */
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.equipment-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+    overflow-wrap: anywhere;
+}
+
+.equipment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.equipment-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.equipment-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.equipment-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+
+/* Status */
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.borrowed {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* Equipment Actions */
+
+.equipment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.borrow-btn,
+.return-btn {
+    padding: 11px 15px;
+    width: 100%;
+    color: white;
+}
+
+.borrow-btn {
+    background: #0284c7;
+}
+
+.borrow-btn:hover {
+    background: #0369a1;
+}
+
+.return-btn {
+    background: #16a34a;
+}
+
+.return-btn:hover {
+    background: #15803d;
+}
+
+
+/* Administrator Panel */
+
+.admin-panel {
+    background: white;
+    padding: 25px;
+    margin-bottom: 35px;
+    border-radius: 12px;
+    border-left: 5px solid #0284c7;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-panel h3 {
+    margin-bottom: 8px;
+    color: #101d36;
+}
+
+.admin-panel p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+#addEquipmentForm {
+    display: flex;
+    gap: 12px;
+}
+
+#equipmentName {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+}
+
+#equipmentName:focus {
+    border-color: #0284c7;
+}
+
+#addEquipmentButton {
+    padding: 13px 22px;
+    background: #0284c7;
+    color: white;
+}
+
+#addEquipmentButton:hover {
+    background: #0369a1;
+}
+
+
+/* About */
+
+.about-section {
+    background: white;
+    margin: 55px 0;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.about-section h2 {
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.about-section p {
+    color: #64748b;
+    max-width: 850px;
+}
+
+
+/* Messages */
+
+.empty-message {
+    color: #64748b;
+    padding: 25px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.borrower {
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Footer */
+
+.footer {
+    background: #101d36;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+.footer p {
+    font-size: 13px;
+    margin: 5px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .equipment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 35px 25px;
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #addEquipmentForm {
+        flex-direction: column;
+    }
+
+    .about-section {
+        padding: 25px;
+    }
+}

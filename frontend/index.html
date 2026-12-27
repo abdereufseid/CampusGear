@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CampusGear is a blockchain-powered university equipment management system for borrowing and returning university resources."
+    >
+
+    <title>CampusGear | Equipment Management</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Ethers.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.5/ethers.umd.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <h2>Campus<span>Gear</span></h2>
+        </div>
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="#dashboard">Dashboard</a>
+
+            <a href="#equipment">Equipment</a>
+
+            <a href="#about">About</a>
+
+        </nav>
+
+        <button
+            id="connectWallet"
+            class="connect-btn"
+            type="button"
+        >
+            Connect Wallet
+        </button>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="container">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="hero">
+
+            <div class="hero-content">
+
+                <p class="tagline">
+                    BLOCKCHAIN-POWERED MANAGEMENT
+                </p>
+
+                <h1>
+                    University Equipment Management System
+                </h1>
+
+                <p>
+                    Manage, borrow and return university equipment
+                    using blockchain technology.
+                </p>
+
+                <a href="#equipment" class="primary-link">
+                    Explore Equipment
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats-section" aria-label="Equipment statistics">
+
+            <div class="stat-card">
+
+                <h3>Total Equipment</h3>
+
+                <p id="totalEquipment">0</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Available</h3>
+
+                <p id="availableEquipment">0</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Borrowed</h3>
+
+                <p id="borrowedEquipment">0</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EQUIPMENT SECTION ================= -->
+
+        <section
+            id="equipment"
+            class="equipment-section"
+        >
+
+            <div class="section-heading">
+
+                <p class="tagline">
+                    UNIVERSITY RESOURCES
+                </p>
+
+                <h2>Available Equipment</h2>
+
+                <p>
+                    Browse equipment and check its availability.
+                </p>
+
+            </div>
+
+
+            <!-- Equipment Cards Will Be Added by app.js -->
+
+            <div
+                id="equipmentList"
+                class="equipment-grid"
+                aria-live="polite"
+            >
+
+                <p class="empty-message">
+                    Connect your wallet to view equipment.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section id="about" class="about-section">
+
+            <h2>About CampusGear</h2>
+
+            <p>
+                CampusGear is a blockchain-based university
+                equipment management system designed to make
+                borrowing and returning university resources
+                more transparent and reliable.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 CampusGear.
+            University Equipment Management System.
+        </p>
+
+        <p>
+            Powered by Blockchain Technology.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <!-- Load app.js after the HTML elements and Ethers.js -->
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

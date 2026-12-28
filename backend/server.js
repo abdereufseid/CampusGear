@@ -26,25 +26,21 @@ import {
 const app = express();
 
 app.use(cors({
-    origin: "https://campusgear3.onrender.com"
+    origin: "http://localhost:3000"
 }));
 
 app.use(express.json());
 
 // Administrator wallet
 const ADMIN_ACCOUNT =
-    "0x9B89242A8e63Cba424744507d75Ac90c9C48321B";
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266";
 
 // Deployed CampusGear contract
 const CONTRACT_ADDRESS =
     "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e";
 
-    // Sepolia blockchain connection
-const RPC_URL = process.env.SEPOLIA_RPC_URL;
-
-if (!RPC_URL) {
-    throw new Error("SEPOLIA_RPC_URL environment variable is required");
-}
+// Local Hardhat blockchain
+const RPC_URL = "http://127.0.0.1:8545";
 
 // Read-only blockchain connection
 const blockchainProvider = new JsonRpcProvider(RPC_URL);
@@ -491,7 +487,7 @@ app.get("/test-database", (req, res) => {
 // 10. START BACKEND SERVER
 // =====================================================
 
-const PORT = process.env.PORT || 3001;
+const PORT = 3001;
 
 app.listen(PORT, () => {
 

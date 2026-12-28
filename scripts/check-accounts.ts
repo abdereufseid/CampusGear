@@ -3,12 +3,16 @@ import { network } from "hardhat";
 async function main() {
     const { ethers } = await network.connect();
 
-    const [deployer] = await ethers.getSigners();
+    const contractAddress =
+        "0xdCBD953248461Ed97155D0Fdf8a3349EB05955FD";
 
-    console.log("Sepolia deployment account:", deployer.address);
-    const balance = await ethers.provider.getBalance(deployer.address);
+    const CampusGear = await ethers.getContractAt(
+        "CampusGear",
+        contractAddress
+    );
 
-console.log("Sepolia balance:", ethers.formatEther(balance), "ETH");
+    console.log("Contract address:", contractAddress);
+    console.log("Current owner:", await CampusGear.owner());
 }
 
 main().catch((error) => {

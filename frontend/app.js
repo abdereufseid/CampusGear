@@ -8,10 +8,11 @@
 
 const contractAddress = "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e";
 
-const HARDHAT_CHAIN_ID = 31337n;
-const BACKEND_URL = "https://campusgear-backend.onrender.com";
+const SEPOLIA_CHAIN_ID = 11155111n;
+const BACKEND_URL = "https://campusgear-backend3.onrender.com";
 
-const ADMIN_ACCOUNT = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266";
+const ADMIN_ACCOUNT =
+    "0x9B89242A8e63Cba424744507d75Ac90c9C48321B";
 
 let provider;
 let signer;
@@ -173,24 +174,23 @@ async function connectWallet() {
 
         // CHECK NETWORK
 
-        let network = await provider.getNetwork();
+let network = await provider.getNetwork();
 
-        if (network.chainId !== HARDHAT_CHAIN_ID) {
+if (network.chainId !== SEPOLIA_CHAIN_ID) {
 
-            await window.ethereum.request({
-                method: "wallet_switchEthereumChain",
-                params: [{ chainId: "0x7a69" }]
-            });
+    await window.ethereum.request({
+        method: "wallet_switchEthereumChain",
+        params: [{ chainId: "0xaa36a7" }]
+    });
 
-            provider = new ethers.BrowserProvider(window.ethereum);
+    provider = new ethers.BrowserProvider(window.ethereum);
 
-            network = await provider.getNetwork();
-        }
+    network = await provider.getNetwork();
+}
 
-        if (network.chainId !== HARDHAT_CHAIN_ID) {
-            throw new Error("Please connect to Hardhat Local.");
-        }
-
+if (network.chainId !== SEPOLIA_CHAIN_ID) {
+    throw new Error("Please connect to Ethereum Sepolia.");
+}
         // GET CURRENT ACCOUNT
 
         currentAccount = await getSelectedMetaMaskAccount();

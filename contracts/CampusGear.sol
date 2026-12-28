@@ -8,8 +8,6 @@ contract CampusGear {
     // ADMINISTRATOR
     // =========================================
 
-    address public constant ADMIN_ACCOUNT =
-        0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266;
 
     address public owner;
 
@@ -104,13 +102,8 @@ contract CampusGear {
     // =========================================
 
     constructor() {
-        require(
-            msg.sender == ADMIN_ACCOUNT,
-            "Deploy using Import Account 1"
-        );
-
-        owner = ADMIN_ACCOUNT;
-    }
+    owner = msg.sender;
+}
 
     // =========================================
     // ADMINISTRATOR MANAGEMENT

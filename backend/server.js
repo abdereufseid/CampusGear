@@ -26,7 +26,7 @@ import {
 const app = express();
 
 app.use(cors({
-    origin: "http://localhost:3000"
+    origin: "https://campusgear2.onrender.com"
 }));
 
 app.use(express.json());
